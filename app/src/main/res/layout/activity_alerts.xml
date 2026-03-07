@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F9FF">
+
+    <LinearLayout
+        android:id="@+id/cardAlerts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/backgroundfirst"
+        android:orientation="vertical">
+
+        <!-- HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                app:tint="#1A1C1E" />
+
+        </LinearLayout>
+
+        <!-- DISCLAIMER CARD -->
+
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="95dp"
+            android:layout_height="57dp"
+            tools:srcCompat="@drawable/alert_logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Alerts"
+            android:textColor="#1A1C1E"
+            android:textSize="28sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="386dp"
+            android:layout_height="141dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#FFF1F0"
+            app:cardCornerRadius="20dp">
+
+            <LinearLayout
+                android:layout_width="381dp"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚠️ Important Disclaimer"
+                    android:textColor="#BA1A1A"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="This app provides college predictions based on previous data. Please note that we do NOT facilitate direct admissions."
+                    android:textColor="#410002"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- PROFILE STATUS CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#E8F5E9"
+            app:cardCornerRadius="20dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

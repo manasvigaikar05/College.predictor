@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "544900464832",
+    "project_id": "college-predictor-f197f",
+    "storage_bucket": "college-predictor-f197f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:544900464832:android:284e207500d363198a6d25",
+        "android_client_info": {
+          "package_name": "com.example.collegepredictor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFeTLAF8IPr9V-0YKYxGTmGkkDiLrLvmk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
