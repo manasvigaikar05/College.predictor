@@ -10,11 +10,14 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 public class Registration extends AppCompatActivity {
 
     EditText emailField, passwordField, confirmPasswordField;
     Button registerButton;
     TextView loginText;
+    FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +29,8 @@ public class Registration extends AppCompatActivity {
         confirmPasswordField = findViewById(R.id.confirmPassword);
         registerButton = findViewById(R.id.registerButton);
         loginText = findViewById(R.id.loginText);
+
+        mAuth = FirebaseAuth.getInstance();
 
         registerButton.setOnClickListener(v -> registerUser());
 
@@ -62,10 +67,17 @@ public class Registration extends AppCompatActivity {
             return;
         }
 
-        Toast.makeText(this, "Registration Successful", Toast.LENGTH_SHORT).show();
-
-        Intent intent = new Intent(Registration.this, login.class);
-        startActivity(intent);
-        finish();
+        mAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        Toast.makeText(Registration.this, "Registration Successful", Toast.LENGTH_SHORT).show();
+                        Intent intent = new Intent(Registration.this, login.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        Toast.makeText(Registration.this, "Registration Failed: " + task.getException().getMessage(),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }

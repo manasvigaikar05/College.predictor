@@ -7,6 +7,9 @@ import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -16,13 +19,17 @@ public class MainActivity extends AppCompatActivity {
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
 
-            // Splash → Registration
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    Registration.class
-            );
-            startActivity(intent);
-            finish(); // prevent back to splash
+            FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+            if (currentUser != null) {
+                // User is already logged in -> Dashboard
+                Intent intent = new Intent(MainActivity.this, dashboard.class);
+                startActivity(intent);
+            } else {
+                // User is not logged in -> Registration
+                Intent intent = new Intent(MainActivity.this, Registration.class);
+                startActivity(intent);
+            }
+            finish();
 
         }, 3000); // 3 seconds
     }
